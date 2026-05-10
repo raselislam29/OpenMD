@@ -1,3 +1,4 @@
+import 'server-only'
 import { createSupabaseServerClient } from './supabaseServer'
 
 export async function getGlobalAdminAccess() {

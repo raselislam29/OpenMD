@@ -1,0 +1,7 @@
+[build.environment]
+  # These NEXT_PUBLIC_* variables are intentionally bundled into client-side JavaScript
+  # (that is their purpose). They look like secrets to the scanner but are not sensitive.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,NEXT_PUBLIC_VAPID_PUBLIC_KEY,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_APP_URL"
+  # Server function bundles and build caches legitimately contain secret values at
+  # runtime so the server-side API routes can use them. These are never sent to browsers.
+  SECRETS_SCAN_OMIT_PATHS = ".netlify/functions-internal,.netlify/.next/cache,.netlify/.next/trace,.netlify/edge-functions"
